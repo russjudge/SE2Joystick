@@ -23,6 +23,10 @@ save you care about first.
 Prefer starting from Steam? Add this to the game's Launch Options instead:
 `-plugins:"C:\full\path\to\SE2Joystick.dll"`
 
+Running other plugins too? The game reads only the **first** `-plugins:` argument, so list every DLL in
+that one argument, separated by semicolons (no spaces around them):
+`"-plugins:C:\path\to\SE2Joystick.dll;C:\path\to\OtherPlugin.dll"`
+
 ## What it does
 
 - **Only while seated in a cockpit**, unless you switch on `ActiveOutsideCockpit` (or `OutsideCockpit`
@@ -70,7 +74,7 @@ prints every button press and axis movement with its number - the easy way to fi
 
 ## Keys
 
-- **Numpad /** - calibrate (id `calibrate`). Press, move every stick/twist/lever/mini-stick to all its
+- **Numpad -** (minus) - calibrate (id `calibrate`). Press, move every stick/twist/lever/mini-stick to all its
   limits, let everything go back to rest, press again. A beep when it starts, two when it saved
   `joystick-calibration.json`. A centred axis that rests far off-centre and has no calibration is
   ignored (with a log line) instead of turning the ship on its own. A stick button can do the same

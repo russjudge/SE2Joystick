@@ -292,8 +292,8 @@ internal sealed class JoyConfig
   // Options: Invert, Deadzone (0..0.95, default 0.05), Curve (1 = linear, 2 = soft centre),
   //          Scale (default 1), Throttle (true = whole travel is 0..1, for a lever), OutsideCockpit.
   // Several bindings may drive the same action; they add up.
-  // Sticks that don't rest at the centre (the Sol-R twist) need calibrating once: press Numpad / in
-  // game, move everything to its limits, let go, press Numpad / again. Until then such an axis is ignored.
+  // Sticks that don't rest at the centre (the Sol-R twist) need calibrating once: press Numpad - in
+  // game, move everything to its limits, let go, press Numpad - again. Until then such an axis is ignored.
   "Axes": [
     { "Device": "Right", "Axis": "Y",  "Action": "Pitch",       "Deadzone": 0.04, "Curve": 1.5 },
     { "Device": "Right", "Axis": "X",  "Action": "Roll",        "Deadzone": 0.04, "Curve": 1.5 },
@@ -315,7 +315,7 @@ internal sealed class JoyConfig
   //   Boost                      hold to boost; double-tap latches it, like the keyboard key
   //   Forward, Backward, StrafeLeft, StrafeRight, Up, Down,
   //   PitchUp, PitchDown, YawLeft, YawRight, RollLeft, RollRight   full deflection while held
-  //   Calibrate                  same as the calibrate key (Numpad /)
+  //   Calibrate                  same as the calibrate key (Numpad -)
   //   Key:Keyboard::<key>        hold a keyboard key, so ANY game function bound to a key works.
   //                              Combos with +: "Key:Keyboard::Control+Keyboard::D1". Mouse buttons
   //                              work too: "Key:Mouse::Left" (fire), "Key:Mouse::Right".

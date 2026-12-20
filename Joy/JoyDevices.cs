@@ -81,9 +81,9 @@ internal static class JoyDevices
     private static void Run()
     {
         int calibrateKey = 0;
-        try { calibrateKey = PluginKeys.GetVirtualKey("calibrate", "Keyboard::NumpadDivide"); }
+        try { calibrateKey = PluginKeys.GetVirtualKey(JoyCalibration.KeyId, JoyCalibration.KeyDefault); }
         catch (Exception ex) { Log.Write($"Calibrate key unavailable: {ex.Message}"); }
-        Log.Write($"Calibrate key: {PluginKeys.Label("calibrate", "Keyboard::NumpadDivide")} (rebind as \"calibrate\" in keys.json).");
+        Log.Write($"Calibrate key: {PluginKeys.Label(JoyCalibration.KeyId, JoyCalibration.KeyDefault)} (rebind as \"calibrate\" in keys.json).");
 
         // A failure outside one stick (DirectInput itself) restarts the poller after a pause instead of
         // leaving the sticks dead until the game restarts.

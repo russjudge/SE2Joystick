@@ -8,13 +8,16 @@ namespace SE2Joystick.Joy;
 /// Per-axis calibration (raw min / centre / max), saved in joystick-calibration.json beside joystick.json.
 /// Needed because real sticks rarely rest at the electrical centre: the Sol-R's twist rests far off it.
 ///
-/// Calibrating: press the calibrate key (default Numpad /, rebindable as "calibrate" in keys.json) or a
+/// Calibrating: press the calibrate key (default Numpad -, rebindable as "calibrate" in keys.json) or a
 /// stick button bound to "Calibrate". A beep: move every stick, twist, lever and mini-stick to all its
 /// limits, let them all go back to rest, press again. Two beeps: saved. While calibrating the sticks
 /// don't fly anything. Axes that didn't move keep their previous calibration.
 /// </summary>
 internal static class JoyCalibration
 {
+    /// <summary>Calibrate key (keys.json id and default). Not Numpad /: SE2MiningScout uses that for return-home.</summary>
+    public const string KeyId = "calibrate", KeyDefault = "Keyboard::NumpadSubtract";
+
     public readonly record struct AxisCal(int Min, int Center, int Max);
 
     public const string FileName = "joystick-calibration.json";
@@ -134,7 +137,7 @@ internal static class JoyCalibration
             var lines = map.OrderBy(kv => kv.Key, StringComparer.OrdinalIgnoreCase)
                 .Select(kv => $"  \"{kv.Key}\": {{ \"Min\": {kv.Value.Min}, \"Center\": {kv.Value.Center}, \"Max\": {kv.Value.Max} }}");
             File.WriteAllText(FilePath,
-                "// Written by SE2Joystick's calibration (Numpad / in game). Raw DirectInput values 0..65535.\n"
+                "// Written by SE2Joystick's calibration (the calibrate key in game, default Numpad -). Raw DirectInput values 0..65535.\n"
                 + "// Safe to edit or delete; delete an entry to fall back to 0 / 32767 / 65535.\n{\n"
                 + string.Join(",\n", lines) + "\n}\n");
         }

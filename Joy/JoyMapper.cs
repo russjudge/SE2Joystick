@@ -244,7 +244,7 @@ internal static class JoyMapper
             return false;
         if (WarnedOffCentre.Add(key))
             Log.Write($"{role} axis {JoyDevices.AxisNames[axis]} ({a.Action}) rests at {rest:+0.00;-0.00}, far from its centre, so it is ignored until calibrated: "
-                + $"press {PluginKeys.Label("calibrate", "Keyboard::NumpadDivide")} in game, move every axis to its limits, let go, press it again.");
+                + $"press {PluginKeys.Label(JoyCalibration.KeyId, JoyCalibration.KeyDefault)} in game, move every axis to its limits, let go, press it again.");
         return true;
     }
 
