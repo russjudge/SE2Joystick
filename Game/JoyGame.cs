@@ -38,6 +38,7 @@ internal static class JoyGame
     private static CockpitInputHandlerComponent? _cockpit;     // controlled now and allowed to fly
     private static Vector3 _cockpitMove, _cockpitTargetTurn;   // what the UpdateControlData prefix adds
     private static Vector3 _appliedMove, _appliedTargetTurn;   // what was last pushed through UpdateControlData
+    private static bool _loggedTargetMode;
     private static Vector3 _angularTurn;                       // angular (default) gyro mode: rate on top of the game's
     private static bool _angularWritten;
     private static Vector3 _lastWrittenTav, _lastGameTav;
@@ -259,15 +260,19 @@ internal static class JoyGame
 
     private static void ApplyCockpit(CockpitInputHandlerComponent h, JoyFrame frame)
     {
-        if (_cockpit != h)
+        bool targetMode = Hooks.CockpitTargetGyro!.GetValue(h) is true;
+        if (_cockpit != h || targetMode != _loggedTargetMode)
         {
-            _cockpit = h;
-            _appliedMove = _appliedTargetTurn = Vector3.Zero;
-            _angularWritten = false;
-            Log.Write("Flying with the joysticks.");
+            if (_cockpit != h)
+            {
+                _cockpit = h;
+                _appliedMove = _appliedTargetTurn = Vector3.Zero;
+                _angularWritten = false;
+            }
+            _loggedTargetMode = targetMode;
+            Log.Write($"Flying with the joysticks ({(targetMode ? "target-based gyro" : "angular gyro")}).");
         }
 
-        bool targetMode = Hooks.CockpitTargetGyro!.GetValue(h) is true;
         _cockpitMove = frame.Move;
         _cockpitTargetTurn = targetMode ? frame.Turn : Vector3.Zero;
         _angularTurn = targetMode ? Vector3.Zero : frame.Turn;

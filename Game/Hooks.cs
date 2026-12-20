@@ -25,7 +25,7 @@ namespace SE2Joystick.Game;
 [FeatureDeclarations]
 internal static class Hooks
 {
-    public static Feature Input = null!, Cockpit = null!, Boost = null!, Toolbar = null!, Character = null!, Keys = null!;
+    public static Feature Input = null!, Cockpit = null!, TargetRoll = null!, Boost = null!, Toolbar = null!, Character = null!, Keys = null!;
 
     // Input handler base
     internal static FieldInfo? HandlerContexts, HandlerProcessor;
@@ -64,6 +64,15 @@ internal static class Hooks
             CockpitVelocityLimits = f.NeedField(t, "_velocityLimits");
             CockpitTargetGyro = f.NeedField(t, "_targetBasedGyro");
         }, Input);
+
+        // Target-based gyro (the default for stock cockpits and seats): the game reads roll in its own
+        // per-tick reticle job, not in UpdateControlData, so the stick's roll is added around that job too.
+        TargetRoll = Feature.Define("Cockpit roll (target gyro)", f =>
+        {
+            var t = typeof(CockpitInputHandlerComponent);
+            f.Prefix(t, "ComputeReticlePositioning", typeof(Hooks), nameof(ReticleRollPrefix));
+            f.Postfix(t, "ComputeReticlePositioning", typeof(Hooks), nameof(ReticleRollPostfix));
+        }, Cockpit);
 
         Boost = Feature.Define("Cockpit boost", f =>
         {
@@ -156,6 +165,34 @@ internal static class Hooks
         ____movementInputs = m; // Pitch/Yaw stay as the game just computed them
         ____lookUp = __state.LookUp; ____lookDown = __state.LookDown;
         ____lookLeft = __state.LookLeft; ____lookRight = __state.LookRight;
+    }
+
+    internal struct RollSaved
+    {
+        public bool Valid;
+        public float RollRight, RollLeft;
+    }
+
+    /// <summary>Target-gyro roll: add the stick's roll just while the game's reticle job reads it.</summary>
+    private static void ReticleRollPrefix(CockpitInputHandlerComponent __instance, ref MovementInputs ____movementInputs, out RollSaved __state)
+    {
+        __state = default;
+        if (!JoyGame.CockpitContribution(__instance, out _, out var targetTurn) || targetTurn.Z == 0f)
+            return;
+        var m = ____movementInputs;
+        __state = new RollSaved { Valid = true, RollRight = m.RollRight, RollLeft = m.RollLeft };
+        AddAxis(ref m.RollRight, ref m.RollLeft, targetTurn.Z);
+        ____movementInputs = m;
+    }
+
+    private static void ReticleRollPostfix(ref MovementInputs ____movementInputs, RollSaved __state)
+    {
+        if (!__state.Valid)
+            return;
+        var m = ____movementInputs;
+        m.RollRight = __state.RollRight;
+        m.RollLeft = __state.RollLeft;
+        ____movementInputs = m;
     }
 
     /// <summary>The game's per-tick gyro job just wrote its own target; lay the stick's rate on top.</summary>
