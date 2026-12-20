@@ -324,15 +324,17 @@ internal sealed class JoyConfig
   //                              Left, Right, Numpad0-Numpad9, ...
   // Buttons 21 (left) and 23 (right) read as held all the time on the Sol-R (a mode switch?) - avoid them.
   "Buttons": [
-    { "Device": "Right", "Button": 24, "Action": "Toolbar1" },
-    { "Device": "Right", "Button": 26, "Action": "Toolbar2" },
-    { "Device": "Right", "Button": 27, "Action": "Toolbar3" },
-    { "Device": "Right", "Button": 35, "Action": "Toolbar4" },
+    { "Device": "Right", "Button": 24, "Action": "Key:Mouse::Left" },   // trigger = left mouse button: use / fire the selected slot
+    { "Device": "Left",  "Button": 24, "Action": "Key:Mouse::Right" },  // trigger = right mouse button
+    { "Device": "Right", "Button": 26, "Action": "Toolbar1" },
+    { "Device": "Right", "Button": 27, "Action": "Toolbar2" },
+    { "Device": "Right", "Button": 35, "Action": "Toolbar3" },
+    { "Device": "Right", "Button": 36, "Action": "Toolbar4" },
     { "Device": "Right", "Button": 39, "Action": "Toolbar5" },
-    { "Device": "Left",  "Button": 24, "Action": "Toolbar6" },
-    { "Device": "Left",  "Button": 26, "Action": "Toolbar7" },
-    { "Device": "Left",  "Button": 27, "Action": "Toolbar8" },
-    { "Device": "Left",  "Button": 35, "Action": "Toolbar9" },
+    { "Device": "Left",  "Button": 26, "Action": "Toolbar6" },
+    { "Device": "Left",  "Button": 27, "Action": "Toolbar7" },
+    { "Device": "Left",  "Button": 35, "Action": "Toolbar8" },
+    { "Device": "Left",  "Button": 36, "Action": "Toolbar9" },
 
     { "Device": "Right", "Button": 31, "Action": "ToolbarPrevPage" },
     { "Device": "Right", "Button": 33, "Action": "ToolbarNextPage" },

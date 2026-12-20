@@ -31,8 +31,9 @@ Prefer starting from Steam? Add this to the game's Launch Options instead:
   drives, strafe left/right steers).
 - **Rotation is a rate**: stick deflection = turn rate, full deflection = the game's maximum turn rate.
   Keyboard and mouse still work and add to the sticks.
-- **Toolbar**: buttons use slots of the current toolbar page, exactly like the number keys; two buttons
-  page through the toolbars.
+- **Toolbar**: buttons select slots of the current toolbar page, exactly like the number keys; two buttons
+  page through the toolbars. The triggers are the left and right mouse buttons, so the right trigger uses or
+  fires whatever is selected.
 - **Boost**: hold (double-tap latches), like the keyboard key.
 - **Any other game function**: bind a button to a keyboard key or mouse button (`Key:Keyboard::L`,
   `Key:Mouse::Left`).
@@ -45,13 +46,15 @@ Prefer starting from Steam? Add this to the game's Launch Options instead:
 | Right | stick forward/back (Y) | pitch (pull back = nose up) |
 | Right | stick left/right (X) | roll |
 | Right | twist (RZ) | yaw |
-| Right | buttons 24, 26, 27, 35, 39 | toolbar slots 1, 2, 3, 4, 5 |
+| Right | button 24 (trigger) | left mouse button: use / fire the selected slot |
+| Right | buttons 26, 27, 35, 36, 39 | toolbar slots 1, 2, 3, 4, 5 |
 | Right | buttons 31 / 33 | previous / next toolbar page |
 | Right | button 28 | boost |
 | Left | stick forward/back (Y) | thrust forward/back |
 | Left | stick left/right (X) | strafe left/right (rover: steer) |
 | Left | mini-stick up/down (RY) | thrust up/down |
-| Left | buttons 24, 26, 27, 35 | toolbar slots 6, 7, 8, 9 |
+| Left | button 24 (trigger) | right mouse button |
+| Left | buttons 26, 27, 35, 36 | toolbar slots 6, 7, 8, 9 |
 | Left | button 28 | boost |
 
 Throttle levers (Z), the left twist and the thumbwheels (buttons 37/38) are free; the settings file
